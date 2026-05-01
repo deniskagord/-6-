@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ЧОУ "СОШ №6" | МОО "Будущее" — Официальный сайт</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #334155;
+            --card-bg: #ffffff;
+            --card-border: #f0f2f5;
+            --header-bg: rgba(255,255,255,0.96);
+            --header-border: #eef2f6;
+            --nav-bg: #1e88e5;
+            --nav-text: white;
+            --nav-hover: #0b5e8a;
+            --toggle-btn-bg: #1e88e5;
+            --toggle-btn-hover: #0b5e8a;
+            --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.03);
+            --badge-bg: #eef2ff;
+            --badge-text: #1e40af;
+            --quote-bg: #f8fafc;
+            --rule-border: #e2e8f0;
+            --table-header-bg: #f1f5f9;
+            --table-border: #e2e8f0;
+            --modal-bg: #ffffff;
+        }
+
+        body.dark {
+            --bg-page: #0f172a;
+            --text-primary: #e2e8f0;
+            --text-secondary: #cbd5e1;
+            --card-bg: #1e293b;
+            --card-border: #334155;
+            --header-bg: rgba(30,41,59,0.96);
+            --header-border: #334155;
+            --nav-bg: #0f3b5c;
+            --nav-text: #e0f2fe;
+            --nav-hover: #1e5a7a;
+            --toggle-btn-bg: #3b82f6;
+            --toggle-btn-hover: #60a5fa;
+            --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+            --badge-bg: #2d3a5e;
+            --badge-text: #93c5fd;
+            --quote-bg: #1e293b;
+            --rule-border: #334155;
+            --table-header-bg: #1e293b;
+            --table-border: #334155;
+            --modal-bg: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            height: 100vh;
+            overflow: hidden;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .app-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .top-nav {
+            background-color: var(--nav-bg);
+            color: var(--nav-text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            z-index: 40;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+        .nav-logo-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+        }
+        .nav-logo-text h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            border: none;
+            padding: 0;
+        }
+        .nav-logo-text p {
+            font-size: 0.7rem;
+            color: #e0f2fe;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            align-items: center;
+            flex: 1;
+            justify-content: center;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.6rem 1.2rem;
+            color: var(--nav-text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .nav-item i {
+            font-size: 1rem;
+        }
+        .nav-item:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        .nav-item.active {
+            background-color: rgba(0,0,0,0.25);
+            font-weight: 600;
+        }
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-shrink: 0;
+        }
+        .settings-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+        .settings-btn:hover {
+            background: rgba(255,255,255,0.35);
+            transform: rotate(30deg);
+        }
+        .theme-toggle-nav {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+        .theme-toggle-nav:hover {
+            background: rgba(255,255,255,0.35);
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background-color: var(--bg-page);
+        }
+
+        .content-header {
+            background: var(--header-bg);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--header-border);
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(2px);
+            z-index: 10;
+        }
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .dynamic-content {
+            padding: 2rem 2rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            animation: fadeIn 0.25s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 1.8rem 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--card-border);
+            transition: background 0.2s, border 0.2s;
+        }
+
+        /* Модальные окна */
+        .settings-modal, .message-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+        .settings-modal.active, .message-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .settings-modal-content, .message-modal-content {
+            background: var(--modal-bg);
+            border-radius: 32px;
+            padding: 1.8rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid var(--card-border);
+        }
+        .message-modal-content {
+            text-align: center;
+            max-width: 400px;
+        }
+        .message-modal-content i {
+            font-size: 3rem;
+            color: #f59e0b;
+            margin-bottom: 1rem;
+        }
+        .settings-modal-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+        }
+        .settings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 1rem;
+            background: var(--bg-page);
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+        }
+        .settings-item-label {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+        }
+        .toggle-switch {
+            position: relative;
+            width: 52px;
+            height: 26px;
+            background-color: #cbd5e1;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .toggle-switch.active {
+            background-color: #1e88e5;
+        }
+        .toggle-switch::after {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background-color: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 3px;
+            transition: transform 0.2s;
+        }
+        .toggle-switch.active::after {
+            transform: translateX(24px);
+        }
+        .settings-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .settings-btn-action {
+            flex: 1;
+            padding: 0.7rem;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .settings-btn-save { background: #1e88e5; color: white; }
+        .settings-btn-reset { background: var(--card-border); color: var(--text-primary); }
+        .message-modal-close { background: var(--toggle-btn-bg); border: none; color: white; padding: 0.6rem 1.5rem; border-radius: 40px; cursor: pointer; margin-top: 0.5rem; }
+
+        /* Стили для контента */
+        .hero-section { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; }
+        .hero-left { flex: 1.2; min-width: 260px; }
+        .hero-right { flex: 1; display: flex; justify-content: center; }
+        .hero-right img { max-width: 100%; border-radius: 28px; }
+        .hero-title { font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, #0f2b3d 0%, #1e88e5 100%); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 1.5rem; }
+        .hero-description { color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.5; }
+        .join-button { background: var(--toggle-btn-bg); border: none; color: white; padding: 0.9rem 2.2rem; border-radius: 50px; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; font-weight: 600; }
+        .advantages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+        .advantage-card { background: var(--card-bg); border-radius: 24px; padding: 1.5rem; border: 1px solid var(--card-border); transition: transform 0.2s; }
+        .advantage-card:hover { transform: translateY(-4px); border-color: #1e88e5; }
+        .teachers-grid, .admin-grid { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; margin-top: 1rem; }
+        .teacher-card, .admin-card { background: var(--card-bg); border-radius: 32px; overflow: hidden; width: 100%; max-width: 280px; border: 1px solid var(--card-border); }
+        .teacher-photo, .admin-photo { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+        .teacher-info, .admin-info { padding: 1.2rem; text-align: center; }
+        .teacher-name, .admin-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .teacher-subjects, .admin-position { font-size: 0.85rem; color: #1e88e5; background: var(--badge-bg); display: inline-block; padding: 0.2rem 0.8rem; border-radius: 40px; }
+        h2 { font-size: 1.85rem; font-weight: 600; margin-bottom: 1.2rem; border-left: 5px solid #1e88e5; padding-left: 1rem; }
+        .about-dual { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; }
+        .about-text { flex: 1.2; }
+        .about-image { flex: 1; display: flex; justify-content: center; }
+        .about-highlight { background: var(--badge-bg); border-radius: 24px; padding: 1rem; border-left: 4px solid #1e88e5; margin: 1rem 0; }
+        .about-stats { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .stat-badge { background: var(--badge-bg); border-radius: 40px; padding: 0.4rem 1rem; color: var(--badge-text); }
+        .rule-item { background: var(--card-bg); border: 1px solid var(--rule-border); border-radius: 20px; padding: 1rem 1.5rem; margin-bottom: 1rem; }
+        .rule-number { background: #1e88e5; color: white; padding: 0.2rem 0.8rem; border-radius: 40px; font-size: 0.8rem; display: inline-block; margin-right: 1rem; }
+        .soon-text { color: #e53935; font-weight: 700; text-align: center; font-size: 1.3rem; margin: 1rem 0; }
+        .quote { background: var(--quote-bg); padding: 1.2rem; border-radius: 24px; border-left: 4px solid #1e88e5; }
+        .schedule-container, .bells-container { overflow-x: auto; margin-top: 1rem; }
+        .schedule-table, .bells-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 800px; }
+        .bells-table { min-width: 500px; font-size: 1rem; }
+        .schedule-table th, .schedule-table td, .bells-table th, .bells-table td { border: 1px solid var(--table-border); padding: 10px 8px; text-align: center; vertical-align: top; }
+        .schedule-table th, .bells-table th { background-color: var(--table-header-bg); font-weight: 700; }
+        .day-monday { background-color: rgba(30, 136, 229, 0.15); }
+        .day-tuesday { background-color: rgba(76, 175, 80, 0.15); }
+        .day-wednesday { background-color: rgba(139, 195, 74, 0.15); }
+        .day-thursday { background-color: rgba(255, 193, 7, 0.2); }
+        .day-friday { background-color: rgba(244, 67, 54, 0.15); }
+        .day-saturday { background-color: rgba(96, 125, 139, 0.2); }
+        .time-highlight { font-weight: 600; color: #1e88e5; }
+        .color-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; justify-content: center; }
+        .legend-color { width: 20px; height: 20px; border-radius: 4px; }
+        .charter-header { text-align: center; margin-bottom: 2rem; border-bottom: 2px solid #1e88e5; padding-bottom: 1rem; }
+        .charter-section { margin-bottom: 2rem; }
+        .charter-section-title { font-size: 1.4rem; font-weight: 700; color: #1e88e5; margin-bottom: 1rem; border-bottom: 2px solid #1e88e5; display: inline-block; }
+        .charter-article, .charter-sub { margin-left: 1rem; margin-bottom: 0.8rem; }
+        .structure-tree { background: var(--badge-bg); border-radius: 16px; padding: 1rem; text-align: center; margin: 1rem 0; }
+        .warning-note { background: rgba(229,57,53,0.1); border-left: 4px solid #e53935; padding: 0.8rem 1rem; border-radius: 12px; margin: 1rem 0; }
+        .charter-signature { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--card-border); text-align: right; }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--nav-bg); flex-direction: column; padding: 1rem; z-index: 50; border-radius: 0 0 20px 20px; }
+            .nav-links.open { display: flex; }
+            .mobile-menu-btn { display: flex; }
+            .nav-item { white-space: normal; justify-content: center; }
+            .hero-title { font-size: 2rem; }
+        }
+        @media (max-width: 680px) {
+            .dynamic-content { padding: 1.2rem; }
+            .page-title { font-size: 1.4rem; }
+            .top-nav { padding: 0.75rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="top-nav">
+        <div class="nav-logo">
+            <img class="nav-logo-img" src="https://i.ibb.co/Mxdf6hVv/IMG-20260501-051410-302.jpg" alt="Logo" id="navLogoImg">
+            <div class="nav-logo-text"><h2>ЧОУ "СОШ №6"</h2><p>МОО "Будущее"</p></div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <div class="nav-links" id="navLinksContainer"></div>
+        <div class="nav-controls">
+            <button class="settings-btn" id="settingsBtn"><i class="fas fa-cog"></i></button>
+            <button class="theme-toggle-nav" id="themeToggleBtn"><i class="fas fa-moon"></i></button>
+        </div>
+    </div>
+    <main class="main-content">
+        <div class="content-header"><div class="page-title" id="currentPageTitle">Главная</div></div>
+        <div class="dynamic-content" id="dynamicContent"></div>
+    </main>
+</div>
+
+<div id="settingsModal" class="settings-modal"><div class="settings-modal-content"><h3><i class="fas fa-cog"></i> Настройки навигации</h3><p style="margin-bottom:1rem;color:var(--text-secondary);">Скрывайте ненужные разделы меню.</p><div id="settingsList" class="settings-list"></div><div class="settings-actions"><button class="settings-btn-action settings-btn-save" id="saveSettingsBtn">Сохранить</button><button class="settings-btn-action settings-btn-reset" id="resetSettingsBtn">Сбросить все</button></div></div></div>
+<div id="messageModal" class="message-modal"><div class="message-modal-content"><i class="fas fa-exclamation-triangle"></i><h3>Ссылка временно не работает</h3><p>Мы уже работаем над исправлением этого бага! Попробуйте позже.</p><button class="message-modal-close" id="messageModalClose">Хорошо</button></div></div>
+
+<script>
+    const allMenuItems = [
+        { id: "home", label: "Главная", icon: "fas fa-home", defaultVisible: true },
+        { id: "about", label: "О школе", icon: "fas fa-info-circle", defaultVisible: true },
+        { id: "history", label: "История школы", icon: "fas fa-landmark", defaultVisible: true },
+        { id: "rules", label: "Правила", icon: "fas fa-gavel", defaultVisible: true },
+        { id: "schedule", label: "Расписание", icon: "fas fa-calendar-alt", defaultVisible: true },
+        { id: "bells", label: "Звонки", icon: "fas fa-bell", defaultVisible: true },
+        { id: "charter", label: "Устав", icon: "fas fa-file-contract", defaultVisible: true },
+        { id: "whyus", label: "Почему мы", icon: "fas fa-chart-line", defaultVisible: true },
+        { id: "administration", label: "Администрация", icon: "fas fa-user-tie", defaultVisible: true },
+        { id: "teachers", label: "Педагогический состав", icon: "fas fa-chalkboard-user", defaultVisible: true },
+        { id: "anthem", label: "Гимн школы", icon: "fas fa-music", defaultVisible: true }
+    ];
+
+    // ПОЛНЫЙ КОНТЕНТ (без сокращений)
+    const contentData = {
+        home: `<div class="hero-section"><div class="hero-left"><div class="hero-title">ШКОЛА ЗА ГРАНЬЮ ОБЫЧНОГО</div><div class="hero-description">ЧОУ «СОШ №6» — прорыв в онлайн-образовании. У нас работают молодые лидеры, а не просто учителя. Забудьте про старые дневники и стресс. С нами в тренде быть умным и свободным. Ждем тебя в команде!</div><button id="joinUsButton" class="join-button"><i class="fas fa-rocket"></i> Присоединиться</button></div><div class="hero-right"><img src="https://i.ibb.co/Mxdf6hVv/IMG-20260501-051410-302.jpg" alt="Школа"></div></div>`,
+        about: `<div class="about-dual"><div class="about-text"><h2>О школе</h2><p><strong>ЧОУ «СОШ №6» (ранее МБОУ «СОШ №5»)</strong> – онлайн-школа, которой 11 мая 2026 года исполнится 1 год. В начале пути работало 2–3 учителя на 150 учеников, но летом 2025 года коллектив начал расти. Сегодня более 100 учеников и 6 талантливых педагогов, и мы верим: к годовщине цифры вырастут многократно!</p><div class="about-highlight"><i class="fas fa-chart-line"></i> Динамика роста: от 2–3 учителей до 6 педагогов</div><div class="about-stats"><span class="stat-badge"><i class="fas fa-users"></i> 100+ учеников</span><span class="stat-badge"><i class="fas fa-chalkboard-user"></i> 6 педагогов</span><span class="stat-badge"><i class="fas fa-calendar-alt"></i> Годовщина: 11.05.2026</span></div><p>Мы гордимся прогрессом и уверены: каждый месяц приносит новые победы.</p></div><div class="about-image"><img src="https://i.ibb.co/Mxdf6hVv/IMG-20260501-051410-302.jpg" alt="Школа"></div></div>`,
+        history: `<div class="card"><h2>История школы</h2><p>Основана в 1998 году при поддержке МОО "Будущее". За годы выпустила более 1500 учеников, с 2015 года — ресурсный центр естественнонаучного направления.</p><div class="badge" style="background: var(--badge-bg); padding: 0.2rem 0.8rem; border-radius: 40px; display: inline-block;">Более 20 лет excellence</div></div>`,
+        rules: `<div class="card"><h2>Правила онлайн-школы</h2><div class="rule-item"><span class="rule-number">Правило №1</span> При приёме на работу кандидат должен предоставить персональные данные: ФИО, пол, телефон, email, дату рождения.</div><div class="rule-item"><span class="rule-number">Правило №2</span> Если кандидат отказывается предоставлять персональные данные, он не сможет работать в школе.</div><div class="rule-item"><span class="rule-number">Правило №3</span> За разглашение персональных данных — выговор и комиссия по правонарушениям МОО «Будущее».</div><div class="rule-item"><span class="rule-number">Правило №4</span> Если кандидат работает в другой общественной организации, он не сможет работать в МОО «Будущее».</div><div class="rule-item"><span class="rule-number">Правило №5</span> При приёме на работу кандидат ОБЯЗАН написать заявление о приёме на работу (ст.68 ТК РФ).</div><div class="rule-item"><span class="rule-number">Правило №6</span> При отсутствии сотрудник ОБЯЗАН написать заявление об освобождении с уроков.</div><div class="rule-item"><span class="rule-number">Правило №7</span> При увольнении сотрудник должен отработать 14 дней (ст.80 ТК РФ).</div><div class="rule-item"><span class="rule-number">Правило №10</span> В журнале: тема урока не может быть пустой, ДЗ не может быть пустым, вес отметки не более 3, отсутствующим оценки ставить ЗАПРЕЩЕНО.</div><div class="rule-item"><span class="rule-number">Правило №11</span> Проверка журналов осуществляется 3 раза в месяц.</div><div class="rule-item"><span class="rule-number">Правила 12-16</span> За оскорбления, маты, порнографию, спам, письма после рабочего времени — выговоры, блокировки, комиссия.</div></div>`,
+        schedule: `<div class="card"><div style="text-align:center;"><h2 style="border:none;">Расписание уроков 2025/2026</h2><p>ЧОУ «СОШ №6» | МОО «Будущее»</p></div><div class="schedule-container"><table class="schedule-table"><thead><tr><th>День</th><th>№</th><th>Время</th><th>5А</th><th>6А</th><th>7А</th><th>8А</th><th>9А</th></tr></thead><tbody>
+        <tr class="day-monday"><td rowspan="7">ПН</td><td>1</td><td>08:00</td><td>РОВ</td><td>РОВ</td><td>РОВ</td><td>РОВ</td><td>РОВ</td></tr>
+        <tr class="day-monday"><td>2</td><td>08:55</td><td>Математика</td><td>История</td><td>Физика</td><td>Музыка</td><td>Литература</td></tr>
+        <tr class="day-monday"><td>3</td><td>09:50</td><td>История</td><td>Биология</td><td>Алгебра</td><td>Труд</td><td>Русский язык</td></tr>
+        <tr class="day-monday"><td>4</td><td>10:45</td><td>Русский язык</td><td>Физ-ра</td><td>Геометрия</td><td>История</td><td>Труд</td></tr>
+        <tr class="day-monday"><td>5</td><td>11:40</td><td>Литература</td><td>ИЗО</td><td>Вер. и Стат.</td><td>Обществознание</td><td>Английский</td></tr>
+        <tr class="day-monday"><td>6</td><td>12:30</td><td>Биология</td><td>Английский</td><td>История</td><td>Русский язык</td><td>Вер. и Стат.</td></tr>
+        <tr class="day-tuesday"><td rowspan="7">ВТ</td><td>1</td><td>08:00</td><td>Литература</td><td>История</td><td>Алгебра</td><td>Физ-ра</td><td>Биология</td></tr>
+        <tr class="day-tuesday"><td>2</td><td>08:55</td><td>Русский язык</td><td>ОДНКНР</td><td>Геометрия</td><td>Английский</td><td>Физ-ра</td></tr>
+        <tr class="day-tuesday"><td>3</td><td>09:50</td><td>ОДНКНР</td><td>Литература</td><td>Физ-ра</td><td>Химия</td><td>Геометрия</td></tr>
+        <tr class="day-tuesday"><td>4</td><td>10:45</td><td>Физ-ра</td><td>Русский язык</td><td>Информатика</td><td>Биология</td><td>Алгебра</td></tr>
+        <tr class="day-tuesday"><td>5</td><td>11:40</td><td>Математика</td><td>Музыка</td><td>Физика</td><td>Русский язык</td><td>Английский</td></tr>
+        <tr class="day-wednesday"><td rowspan="7">СР</td><td>1</td><td>08:00</td><td>Математика</td><td>Труд</td><td>Русский язык</td><td>Химия</td><td>Обществознание</td></tr>
+        <tr class="day-wednesday"><td>2</td><td>08:55</td><td>Литература</td><td>Труд</td><td>Алгебра</td><td>Биология</td><td>История</td></tr>
+        <tr class="day-wednesday"><td>3</td><td>09:50</td><td>Русский язык</td><td>Математика</td><td>Физ-ра</td><td>Физика</td><td>Алгебра</td></tr>
+        <tr class="day-wednesday"><td>4</td><td>10:45</td><td>География</td><td>Русский язык</td><td>Английский</td><td>Алгебра</td><td>Химия</td></tr>
+        <tr class="day-wednesday"><td>5</td><td>11:40</td><td>Физ-ра</td><td>Русский язык</td><td>История</td><td>Геометрия</td><td>Английский</td></tr>
+        <tr class="day-thursday"><td rowspan="7">ЧТ</td><td>1</td><td>08:00</td><td>История</td><td>Физ-ра</td><td>Английский</td><td>Русский язык</td><td>Алгебра</td></tr>
+        <tr class="day-thursday"><td>2</td><td>08:55</td><td>Математика</td><td>Русский язык</td><td>История</td><td>Английский</td><td>Литература</td></tr>
+        <tr class="day-friday"><td rowspan="6">ПТ</td><td>1</td><td>08:00</td><td>Труд</td><td>Физ-ра</td><td>Русский язык</td><td>Алгебра</td><td>География</td></tr>
+        <tr class="day-friday"><td>2</td><td>08:55</td><td>Труд</td><td>Английский</td><td>География</td><td></td><td>Русский язык</td></tr>
+        <tr class="day-saturday"><td rowspan="4">СБ</td><td>1</td><td>08:00</td><td></td><td></td><td></td><td></td><td>Культура речи</td></tr>
+        <tr class="day-saturday"><td>2</td><td>08:55</td><td></td><td></td><td></td><td></td><td>Культура речи</td></tr>
+        </tbody></table></div><div class="color-legend"><div class="legend-item"><div class="legend-color" style="background:rgba(30,136,229,0.5);"></div><span>ПН</span></div><div class="legend-item"><div class="legend-color" style="background:rgba(76,175,80,0.5);"></div><span>ВТ</span></div><div class="legend-item"><div class="legend-color" style="background:rgba(139,195,74,0.5);"></div><span>СР</span></div><div class="legend-item"><div class="legend-color" style="background:rgba(255,193,7,0.5);"></div><span>ЧТ</span></div><div class="legend-item"><div class="legend-color" style="background:rgba(244,67,54,0.5);"></div><span>ПТ</span></div><div class="legend-item"><div class="legend-color" style="background:rgba(96,125,139,0.5);"></div><span>СБ</span></div></div></div>`,
+        bells: `<div class="card"><div style="text-align:center;"><h2 style="border:none;">Расписание звонков</h2><p>на 2025/2026 учебный год</p></div><div class="bells-container"><table class="bells-table"><thead><tr><th>№ урока</th><th>Начало</th><th>Конец</th><th>Перемена</th></tr></thead><tbody><tr><td>1</td><td class="time-highlight">08:00</td><td class="time-highlight">08:45</td><td>10</td></tr><tr><td>2</td><td class="time-highlight">08:55</td><td class="time-highlight">09:40</td><td>10</td></tr><tr><td>3</td><td class="time-highlight">09:50</td><td class="time-highlight">10:35</td><td>10</td></tr><tr><td>4</td><td class="time-highlight">10:45</td><td class="time-highlight">11:30</td><td>10</td></tr><tr><td>5</td><td class="time-highlight">11:40</td><td class="time-highlight">12:25</td><td>5</td></tr><tr><td>6</td><td class="time-highlight">12:30</td><td class="time-highlight">13:15</td><td>5</td></tr><tr><td>7</td><td class="time-highlight">13:20</td><td class="time-highlight">14:05</td><td>—</td></tr></tbody></table></div></div>`,
+        charter: `<div class="card"><div class="charter-header"><h1>УСТАВ</h1><p>Частного общеобразовательного учреждения «Средняя общеобразовательная школа №6» | МОО «Будущее»</p><div class="charter-approve" style="display:flex;justify-content:space-between;margin-top:1rem;"><span><strong>Утверждаю:</strong><br>Директор Соколова К.С.</span><span><strong>Приказ №</strong> от _________</span></div></div><div class="charter-section"><div class="charter-section-title">1. Общие положения</div><div class="charter-article">1.1 Краткое наименование — ЧОУ «СОШ №6»</div><div class="charter-article">1.2 Тип организации — Частная школа</div><div class="charter-article">1.3 Местонахождение: Республика Татарстан, г. Мензелинск</div><div class="charter-article">1.4 Система оценивания: пятибальная</div></div><div class="charter-section"><div class="charter-section-title">2. Структура школы</div><div class="structure-tree">МОО «Будущее» (орган управления)<br>↓<br>Директор<br>↓<br>Завуч<br>↓<br>Учителя<br>↓<br>Учащиеся</div></div><div class="charter-section"><div class="charter-section-title">3. Цели школы</div><div class="charter-article">Цель школы — дать учащимся образование.</div></div><div class="charter-section"><div class="charter-section-title">4. Участники школы</div><div class="charter-article"><strong>Учащиеся</strong> — лица, зачисленные в учреждение</div><div class="charter-article"><strong>Учителя</strong> — лица, дающие образование</div><div class="charter-article"><strong>Родители</strong> — лица, ответственные за воспитание</div><div class="charter-article"><strong>Администрация</strong> — лица, контролирующие работу учителей</div></div><div class="charter-section"><div class="charter-section-title">5. Организация учебного процесса</div><div class="charter-article">5.1 Учебный год начинается 1 сентября и заканчивается 27 мая.</div><div class="charter-article">5.2 Занятия проходят в очном формате по 45 минут.</div><div class="charter-article">5.3 Утром сдавать телефон классному руководителю.</div><div class="charter-article">5.4 Учащиеся обязаны: поддерживать дисциплину, выполнять ДЗ, посещать занятия.</div><div class="charter-article">5.5 Учителя обязаны: давать образование, проводить уроки по расписанию.</div></div><div class="charter-section"><div class="charter-section-title">9. График работы школы</div><div class="charter-article">9.1 Пн-Пт: 08:00 – 17:00</div><div class="charter-article">9.2 Сб: 08:00 – 12:00</div><div class="charter-article">9.3 Вс — выходной</div></div><div class="warning-note"><i class="fas fa-exclamation-triangle"></i> <strong>Школа не несёт ответственность за потерянные ценные вещи участников школы.</strong></div><div class="charter-signature">Директор школы __________________ Соколова К.С.</div></div>`,
+        whyus: `<div class="card"><h2>Почему именно мы? 🛡️</h2><div class="advantages-grid"><div class="advantage-card"><div class="advantage-icon">🤝</div><div class="advantage-title">Доброе и квалифицированное руководство</div><div class="advantage-desc">Заботливая администрация всегда поддержит</div></div><div class="advantage-card"><div class="advantage-icon">🌟</div><div class="advantage-title">Хорошие и перспективные дети</div><div class="advantage-desc">Мотивированные ученики</div></div><div class="advantage-card"><div class="advantage-icon">📱</div><div class="advantage-title">АИС «Онлайн»</div><div class="advantage-desc">Современный электронный журнал</div></div><div class="advantage-card"><div class="advantage-icon">💼</div><div class="advantage-title">Множество интересных вакансий</div><div class="advantage-desc">Работа под ваш вкус</div></div><div class="advantage-card"><div class="advantage-icon">📄</div><div class="advantage-title">Мало документации</div><div class="advantage-desc">Без лишней возни</div></div><div class="advantage-card"><div class="advantage-icon">✅</div><div class="advantage-title">Проверки 3 раза в месяц</div><div class="advantage-desc">Регулярный контроль</div></div><div class="advantage-card"><div class="advantage-icon">🔗</div><div class="advantage-title">Подключены к МОО "Будущее"</div><div class="advantage-desc">Новые горизонты</div></div><div class="advantage-card"><div class="advantage-icon">🧩</div><div class="advantage-title">Лёгкая и понятная система</div><div class="advantage-desc">Прозрачно и логично</div></div><div class="advantage-card"><div class="advantage-icon">🆘</div><div class="advantage-title">Понимающее руководство</div><div class="advantage-desc">Поможет в любую секунду</div></div><div class="advantage-card"><div class="advantage-icon">⚡</div><div class="advantage-title">Молодая и энергичная директор</div><div class="advantage-desc">Энергия и современный подход</div></div></div></div>`,
+        administration: `<div class="card"><h2>Администрация школы</h2><div class="admin-grid"><div class="admin-card"><img class="admin-photo" src="https://i.ibb.co/JF3pPqVw/6ln-ZPivsjso.jpg"><div class="admin-info"><div class="admin-name">Соколова Ксения Сергеевна</div><div class="admin-position">Директор, председатель МОО "Будущее"</div></div></div><div class="admin-card"><img class="admin-photo" src="https://i.ibb.co/RpHqZT72/IMG-20260328-102956-525.jpg"><div class="admin-info"><div class="admin-name">Гордеев Денис Олегович</div><div class="admin-position">Секретарь директора, помощник председателя</div></div></div><div class="admin-card"><img class="admin-photo" src="https://i.ibb.co/vvDjhwrp/v-GQRpnue6-XA.jpg"><div class="admin-info"><div class="admin-name">Воробьева Алина Алексеевна</div><div class="admin-position">Заместитель директора по общим вопросам</div></div></div></div></div>`,
+        teachers: `<div class="card"><h2>Педагогический состав</h2><div class="teachers-grid"><div class="teacher-card"><img class="teacher-photo" src="https://i.ibb.co/vvDjhwrp/v-GQRpnue6-XA.jpg"><div class="teacher-info"><div class="teacher-name">Воробьева Алина Алексеевна</div><div class="teacher-subjects">Учитель физики, классный руководитель</div></div></div><div class="teacher-card"><img class="teacher-photo" src="https://i.ibb.co/15BQR5c/m-DQ1q-Gj-Qd-MA.jpg"><div class="teacher-info"><div class="teacher-name">Горбунов Евгений Олегович</div><div class="teacher-subjects">Учитель биологии и химии, классный руководитель</div></div></div><div class="teacher-card"><img class="teacher-photo" src="https://i.ibb.co/RpHqZT72/IMG-20260328-102956-525.jpg"><div class="teacher-info"><div class="teacher-name">Гордеев Денис Олегович</div><div class="teacher-subjects">История, обществознание, ОБЗР, информатика, география</div></div></div><div class="teacher-card"><img class="teacher-photo" src="https://i.ibb.co/Mxdf6hVv/IMG-20260501-051410-302.jpg"><div class="teacher-info"><div class="teacher-name">Османов Ахмат Расулович</div><div class="teacher-subjects">Учитель физической культуры, классный руководитель</div></div></div><div class="teacher-card"><img class="teacher-photo" src="https://i.ibb.co/JF3pPqVw/6ln-ZPivsjso.jpg"><div class="teacher-info"><div class="teacher-name">Соколова Ксения Сергеевна</div><div class="teacher-subjects">Учитель начальных классов, классный руководитель</div></div></div></div></div>`,
+        anthem: `<div class="card"><h2>Гимн школы</h2><div class="quote"><p>♪ Ученики, учителя — одна семья,<br>Школа №6 — гордость наша и земля.<br>Будущее создаем под небом голубым. ♪</p></div><div class="soon-text"><i class="fas fa-hourglass-half"></i> Скоро будет доступен</div><p>Полная аудиозапись и видеоклип гимна появятся в ближайшее время.</p></div>`
+    };
+
+    let visibleItems = {};
+    let currentActiveId = "home";
+
+    function loadVisibility() { const s = localStorage.getItem('navVisibility'); if(s) visibleItems = JSON.parse(s); else allMenuItems.forEach(i => visibleItems[i.id] = i.defaultVisible); }
+    function saveVisibility() { localStorage.setItem('navVisibility', JSON.stringify(visibleItems)); }
+    function getVisible() { return allMenuItems.filter(i => visibleItems[i.id]); }
+
+    function renderMenu() {
+        const c = document.getElementById('navLinksContainer'); if(!c) return;
+        c.innerHTML = '';
+        getVisible().forEach(item => {
+            const d = document.createElement('div'); d.className = 'nav-item'; if(currentActiveId === item.id) d.classList.add('active');
+            d.innerHTML = `<i class="${item.icon}"></i><span>${item.label}</span>`;
+            d.addEventListener('click', () => { setActivePage(item.id, item.label); if(window.innerWidth<=900) c.classList.remove('open'); });
+            c.appendChild(d);
+        });
+    }
+
+    function renderSettings() {
+        const list = document.getElementById('settingsList'); if(!list) return;
+        list.innerHTML = '';
+        allMenuItems.forEach(item => {
+            const div = document.createElement('div'); div.className = 'settings-item';
+            div.innerHTML = `<div class="settings-item-label"><i class="${item.icon}"></i><span>${item.label}</span></div><div class="toggle-switch ${visibleItems[item.id] ? 'active' : ''}" data-id="${item.id}"></div>`;
+            div.querySelector('.toggle-switch').addEventListener('click', function(){ const id = this.dataset.id; visibleItems[id] = !visibleItems[id]; this.classList.toggle('active', visibleItems[id]); });
+            list.appendChild(div);
+        });
+    }
+
+    function setActivePage(id, label=null) {
+        currentActiveId = id;
+        const found = allMenuItems.find(i=>i.id===id);
+        document.getElementById('currentPageTitle').innerText = label || (found ? found.label : 'Главная');
+        document.getElementById('dynamicContent').innerHTML = contentData[id] || `<div class="card"><h2>${label}</h2><p>Контент загружается...</p></div>`;
+        if(id==='home') setTimeout(()=>{ const btn = document.getElementById('joinUsButton'); if(btn){ const nb = btn.cloneNode(true); btn.parentNode.replaceChild(nb,btn); nb.addEventListener('click',(e)=>{ e.preventDefault(); document.getElementById('messageModal').classList.add('active'); }); } },10);
+        document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+        const vis = getVisible();
+        document.querySelectorAll('.nav-item').forEach((el,i)=>{ if(vis[i] && vis[i].id===id) el.classList.add('active'); });
+        localStorage.setItem('currentPage', id);
+        document.querySelector('.main-content')?.scrollTo({top:0});
+    }
+
+    // Модалки
+    const setModal = document.getElementById('settingsModal'), msgModal = document.getElementById('messageModal');
+    document.getElementById('settingsBtn')?.addEventListener('click', ()=>{ renderSettings(); setModal.classList.add('active'); });
+    document.getElementById('saveSettingsBtn')?.addEventListener('click', ()=>{ saveVisibility(); renderMenu(); if(!visibleItems[currentActiveId]){ const f = getVisible()[0]; if(f) setActivePage(f.id, f.label); } setModal.classList.remove('active'); });
+    document.getElementById('resetSettingsBtn')?.addEventListener('click', ()=>{ allMenuItems.forEach(i=>visibleItems[i.id]=i.defaultVisible); saveVisibility(); renderMenu(); renderSettings(); if(!visibleItems[currentActiveId]){ const f = getVisible()[0]; if(f) setActivePage(f.id, f.label); } setModal.classList.remove('active'); });
+    setModal?.addEventListener('click', e=>{ if(e.target===setModal) setModal.classList.remove('active'); });
+    document.getElementById('messageModalClose')?.addEventListener('click', ()=> msgModal.classList.remove('active'));
+    msgModal?.addEventListener('click', e=>{ if(e.target===msgModal) msgModal.classList.remove('active'); });
+
+    // Тема
+    const themeBtn = document.getElementById('themeToggleBtn');
+    function initTheme(){ const s = localStorage.getItem('theme'); if(s==='dark'){ document.body.classList.add('dark'); themeBtn.innerHTML='<i class="fas fa-sun"></i>'; } else themeBtn.innerHTML='<i class="fas fa-moon"></i>'; }
+    function toggleTheme(){ if(document.body.classList.contains('dark')){ document.body.classList.remove('dark'); localStorage.setItem('theme','light'); themeBtn.innerHTML='<i class="fas fa-moon"></i>'; } else { document.body.classList.add('dark'); localStorage.setItem('theme','dark'); themeBtn.innerHTML='<i class="fas fa-sun"></i>'; } }
+    themeBtn?.addEventListener('click', toggleTheme);
+
+    // Мобильное меню
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', ()=> document.getElementById('navLinksContainer')?.classList.toggle('open'));
+    document.getElementById('navLogoImg')?.addEventListener('click', ()=> setActivePage('home','Главная'));
+    window.addEventListener('resize', ()=>{ if(window.innerWidth>900) document.getElementById('navLinksContainer')?.classList.remove('open'); });
+
+    loadVisibility(); renderMenu(); initTheme();
+    const saved = localStorage.getItem('currentPage');
+    if(saved && visibleItems[saved]){ const f = allMenuItems.find(i=>i.id===saved); if(f) setActivePage(saved, f.label); else setActivePage('home','Главная'); }
+    else { const f = getVisible()[0]; if(f) setActivePage(f.id, f.label); else setActivePage('home','Главная'); }
+</script>
+</body>
+</html>
